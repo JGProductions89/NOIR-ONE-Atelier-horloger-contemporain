@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#08090c">
+  <title>NOIR / ONE — Atelier de personnalisation</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="loader"><div class="loader-mark"><div class="ring"></div><span>Assemblage du calibre</span></div></div>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">N</div>
+        <div>NOIR<span style="color:var(--accent)"> / </span>ONE<small>ATELIER HORLOGER CONTEMPORAIN</small></div>
+      </div>
+      <nav class="top-links">
+        <span>La collection</span>
+        <span>Notre savoir-faire</span>
+        <span>Personnalisation</span>
+      </nav>
+      <div class="header-right">
+        <span class="edition">ÉDITION Nº 01 / 2026</span>
+        <button class="cart" id="cartBtn">Panier <b id="cartCount">0</b></button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="stage" aria-label="Visualiseur 3D du chronographe">
+        <canvas id="scene"></canvas>
+        <div class="stage-kicker"><strong>01 —</strong> Chronographe automatique · Rendu physique</div>
+        <div class="stage-title">
+          <div class="eyebrow">Précision. Présence. Performance.</div>
+          <h1>NOIR / ONE</h1>
+          <p>Une nouvelle expression du temps. Des matériaux d'exception, une ingénierie précise, votre signature.</p>
+        </div>
+        <div class="view-controls" aria-label="Vues caméra">
+          <button class="view-btn active" data-view="face">Face</button>
+          <button class="view-btn" data-view="profile">Profil</button>
+          <button class="view-btn" data-view="dial">Cadran +</button>
+          <button class="view-btn" data-view="back">Arrière</button>
+        </div>
+        <div class="stage-tools">
+          <button class="tool" id="explodeBtn" title="Vue décomposée" aria-label="Vue décomposée">✳</button>
+          <button class="tool" id="xrayBtn" title="Mode rayons X" aria-label="Mode rayons X">◉</button>
+          <button class="tool" id="hotspotBtn" title="Points d'information" aria-label="Points d'information">＋</button>
+          <button class="tool" id="resetBtn" title="Réinitialiser la vue" aria-label="Réinitialiser la vue">↻</button>
+        </div>
+        <div class="hint">GLISSER POUR ORBITER&nbsp;&nbsp; · &nbsp;&nbsp;MOLETTE POUR ZOOMER</div>
+        <div id="toast" class="toast" role="status"></div>
+      </section>
+
+      <aside class="panel">
+        <div class="panel-head">
+          <div>
+            <div class="micro">Votre configuration</div>
+            <h2>Composez votre NOIR</h2>
+            <div class="sku">Nº1-AUT / Série Signature</div>
+          </div>
+          <div>
+            <div class="price" id="price">$ 1 890</div>
+            <div class="tax">CAD · taxes en sus</div>
+          </div>
+        </div>
+
+        <div class="rule"></div>
+
+        <div class="section-title">
+          <strong>01 / Boîtier</strong>
+          <span>Acier 316L</span>
+        </div>
+        <div class="swatches" id="caseSwatches">
+          <button class="swatch active" data-color="#b8bbc0" data-name="Titane brossé" data-price="0" style="--swatch:linear-gradient(135deg,#e3e5e6,#777b81)" aria-label="Titane brossé"></button>
+          <button class="swatch" data-color="#d5b16d" data-name="Or champagne" data-price="280" style="--swatch:linear-gradient(135deg,#f5dba1,#98703a)" aria-label="Or champagne"></button>
+          <button class="swatch" data-color="#292d35" data-name="Noir graphite" data-price="120" style="--swatch:linear-gradient(135deg,#656a73,#111318)" aria-label="Noir graphite"></button>
+          <button class="swatch" data-color="#9babbc" data-name="Titane polaire" data-price="160" style="--swatch:linear-gradient(135deg,#e0e8ee,#687f94)" aria-label="Titane polaire"></button>
+        </div>
+        <div class="material-label">Finition : <b id="caseLabel">Titane brossé</b></div>
+
+        <div class="rule"></div>
+
+        <div class="section-title">
+          <strong>02 / Bracelet</strong>
+          <span>Attache rapide</span>
+        </div>
+        <div class="straps" id="strapOptions">
+          <button class="strap active" data-strap="metal" data-name="Acier intégré" data-price="0">
+            <span class="strap-art">
+              <i style="--strap:#aeb1b6"></i><i style="--strap:#777b81"></i><i style="--strap:#c6c8ca"></i><i style="--strap:#777b81"></i><i style="--strap:#aeb1b6"></i>
+            </span>
+            <strong>Acier intégré</strong>
+            <small>Inclus</small>
+          </button>
+          <button class="strap" data-strap="leather" data-name="Cuir obsidienne" data-price="90">
+            <span class="strap-art">
+              <i style="--strap:#211d1c"></i><i style="--strap:#40332e"></i><i style="--strap:#211d1c"></i><i style="--strap:#40332e"></i><i style="--strap:#211d1c"></i>
+            </span>
+            <strong>Cuir obsidienne</strong>
+            <small>+ 90 $</small>
+          </button>
+          <button class="strap" data-strap="sport" data-name="Fluoroélastomère" data-price="55">
+            <span class="strap-art">
+              <i style="--strap:#202e40"></i><i style="--strap:#344c66"></i><i style="--strap:#202e40"></i><i style="--strap:#344c66"></i><i style="--strap:#202e40"></i>
+            </span>
+            <strong>Sport</strong>
+            <small>+ 55 $</small>
+          </button>
+        </div>
+
+        <div class="rule"></div>
+
+        <div class="section-title">
+          <strong>03 / Cadran OLED</strong>
+          <span>AMOLED adaptatif</span>
+        </div>
+        <div class="dial-grid">
+          <button class="dial active" data-dial="midnight" data-name="Minuit">
+            <span class="dial-dot" style="background:radial-gradient(circle at 30% 25%,#313a4c,#080a0f 70%)"></span>
+            <strong>Minuit</strong>
+          </button>
+          <button class="dial" data-dial="ice" data-name="Glacier">
+            <span class="dial-dot" style="background:radial-gradient(circle at 30% 25%,#e5f1f5,#647e91 75%)"></span>
+            <strong>Glacier</strong>
+          </button>
+          <button class="dial" data-dial="ember" data-name="Cuivre">
+            <span class="dial-dot" style="background:radial-gradient(circle at 30% 25%,#df9b68,#572b24 75%)"></span>
+            <strong>Cuivre</strong>
+          </button>
+        </div>
+
+        <div class="rule"></div>
+
+        <div class="switchrow">
+          <div>
+            <strong>Mode décomposé</strong>
+            <small>Explorez l'architecture interne</small>
+          </div>
+          <button class="toggle" id="explodeToggle" aria-label="Activer la vue décomposée"></button>
+        </div>
+
+        <div class="switchrow" style="margin-top:16px">
+          <div>
+            <strong>Affichage actif</strong>
+            <small>Animation OLED en temps réel</small>
+          </div>
+          <button class="toggle on" id="screenToggle" aria-label="Activer ou désactiver l'écran"></button>
+        </div>
+
+        <button class="buy" id="buyBtn">Ajouter au panier <span>↗</span></button>
+
+        <div class="shipping">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M3 6h11v11H3zM14 10h4l3 3v4h-7z"/>
+            <circle cx="7" cy="19" r="2"/>
+            <circle cx="18" cy="19" r="2"/>
+          </svg>
+          Livraison assurée offerte · Garantie 5 ans
+        </div>
+
+        <div class="rule"></div>
+
+        <div class="section-title">
+          <strong>Fiche technique</strong>
+          <button id="specBtn" style="background:none;border:0;color:var(--accent);font-size:9px;letter-spacing:.08em;text-transform:uppercase">Détails ↗</button>
+        </div>
+        <div class="specs">
+          <div class="spec"><label>Boîtier</label><strong>42 mm · acier 316L</strong></div>
+          <div class="spec"><label>Verre</label><strong>Saphir bombé AR</strong></div>
+          <div class="spec"><label>Étanchéité</label><strong>10 ATM / 100 m</strong></div>
+          <div class="spec"><label>Réserve</label><strong>60 heures</strong></div>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <span><i class="status-dot"></i>ATELIER EN LIGNE <b>·</b> SÉRIE SIGNATURE</span>
+      <span>CONÇU POUR DURER <b>—</b> MONTRÉAL / QUÉBEC</span>
+      <span>© NOIR / ONE 2026</span>
+    </footer>
+  </div>
+
+  <div class="modal-backdrop" id="modal">
+    <div class="modal">
+      <button class="modal-close" id="closeModal">Fermer ×</button>
+      <div class="micro" id="modalEyebrow">NOIR / ONE · SPÉCIFICATIONS</div>
+      <h3 id="modalTitle">Une ingénierie précise.</h3>
+      <div id="modalBody"><p>Chaque détail est pensé pour la performance.</p></div>
+      <button class="buy" id="modalAction">Continuer la configuration <span>↗</span></button>
+    </div>
+  </div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
