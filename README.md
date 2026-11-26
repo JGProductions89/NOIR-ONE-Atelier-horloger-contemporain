@@ -1,7 +1,7 @@
 # NOIR / ONE — Atelier horloger contemporain
 
 <p align="center">
-  <img src="assets/banner.svg" alt="NOIR / ONE, atelier horloger contemporain" width="100%">
+  <img src="assets/banner.png" alt="NOIR / ONE, atelier horloger contemporain" width="100%">
 </p>
 
 Configurateur de montre 3D en temps réel, entièrement en JavaScript vanilla avec [Three.js](https://threejs.org/) : rendu studio HDR, textures procédurales, options de personnalisation et commande de démonstration.
@@ -44,7 +44,7 @@ puis ouvrez http://localhost:8000.
 ├── main.js             # Scène Three.js et logique du configurateur
 ├── styles.css          # Styles et responsive
 └── assets/
-    └── banner.svg      # Bannière du README
+    └── banner.png      # Bannière du README (capture d'écran du site)
 ```
 
 ## Notes techniques
