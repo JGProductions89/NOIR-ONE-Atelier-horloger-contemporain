@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400" role="img" aria-label="NOIR ONE, atelier horloger contemporain">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="75%">
+      <stop offset="0%" stop-color="#1c1c1e"/>
+      <stop offset="100%" stop-color="#050506"/>
+    </radialGradient>
+    <radialGradient id="dial" cx="38%" cy="32%" r="80%">
+      <stop offset="0%" stop-color="#2e2e33"/>
+      <stop offset="100%" stop-color="#0a0a0c"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f0d48a"/>
+      <stop offset="50%" stop-color="#c9a24b"/>
+      <stop offset="100%" stop-color="#8f6f2a"/>
+    </linearGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4a4a50"/>
+      <stop offset="45%" stop-color="#232327"/>
+      <stop offset="70%" stop-color="#5a5a62"/>
+      <stop offset="100%" stop-color="#18181b"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="400" fill="url(#bg)"/>
+
+  <g transform="translate(880,200)">
+    <path d="M -60 -300 Q 0 -280 60 -300 L 44 -160 L -44 -160 Z" fill="#101012"/>
+    <path d="M -44 160 L -60 300 Q 0 280 60 300 L 44 160 Z" fill="#101012"/>
+    <g fill="#1b1b1f">
+      <rect x="-58" y="-286" width="116" height="14" rx="5"/>
+      <rect x="-50" y="-256" width="100" height="14" rx="5"/>
+      <rect x="-50" y="242" width="100" height="14" rx="5"/>
+      <rect x="-58" y="272" width="116" height="14" rx="5"/>
+    </g>
+    <circle r="150" fill="url(#steel)"/>
+    <circle r="150" fill="none" stroke="#050506" stroke-width="4"/>
+    <rect x="150" y="-16" width="24" height="32" rx="7" fill="url(#steel)" stroke="#050506" stroke-width="2"/>
+    <circle r="132" fill="none" stroke="#3c3c42" stroke-width="14"/>
+    <circle r="118" fill="url(#dial)"/>
+    <g stroke="#e8e8ec" stroke-width="5" stroke-linecap="round">
+      <line x1="0" y1="-100" x2="0" y2="-78"/>
+      <line x1="0" y1="100" x2="0" y2="78"/>
+      <line x1="-100" y1="0" x2="-78" y2="0"/>
+      <line x1="100" y1="0" x2="78" y2="0"/>
+      <g stroke-width="3" opacity="0.75">
+        <line x1="63" y1="-63" x2="51" y2="-51"/>
+        <line x1="63" y1="63" x2="51" y2="51"/>
+        <line x1="-63" y1="-63" x2="-51" y2="-51"/>
+        <line x1="-63" y1="63" x2="-51" y2="51"/>
+      </g>
+    </g>
+    <circle cx="0" cy="52" r="30" fill="#0c0c0f" stroke="url(#gold)" stroke-width="2.5"/>
+    <line x1="0" y1="52" x2="0" y2="30" stroke="url(#gold)" stroke-width="2.5" stroke-linecap="round" transform="rotate(128 0 52)"/>
+    <line x1="0" y1="14" x2="0" y2="-62" stroke="#f2f2f5" stroke-width="7" stroke-linecap="round" transform="rotate(-56)"/>
+    <line x1="0" y1="14" x2="0" y2="-88" stroke="#f2f2f5" stroke-width="5" stroke-linecap="round" transform="rotate(104)"/>
+    <circle r="7" fill="#0c0c0f" stroke="url(#gold)" stroke-width="2.5"/>
+    <path d="M -96 -66 Q -20 -140 86 -92 Q 30 -40 -34 -20 Q -80 -34 -96 -66 Z" fill="#ffffff" opacity="0.06"/>
+  </g>
+
+  <text x="80" y="150" font-family="Georgia, 'Times New Roman', serif" font-size="20" letter-spacing="10" fill="#c9a24b">ATELIER HORLOGER</text>
+  <text x="76" y="228" font-family="Helvetica, Arial, sans-serif" font-size="84" font-weight="700" letter-spacing="14" fill="#f4f4f6">NOIR / ONE</text>
+  <text x="80" y="278" font-family="Helvetica, Arial, sans-serif" font-size="20" letter-spacing="4" fill="#9a9aa2">CONFIGURATEUR 3D EN TEMPS REEL</text>
+  <line x1="80" y1="310" x2="360" y2="310" stroke="#c9a24b" stroke-width="2"/>
+</svg>
